@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://modernprojects.sa/sitemap.xml
