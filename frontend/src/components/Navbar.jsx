@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FileText, Menu, X } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
+import logoEnglish from '../assets/msp-logo-english-nav.png'
 
 export function LangToggle({ dark = false }) {
   const { lang, setLang, isAr } = useLanguage()
@@ -45,7 +46,9 @@ export default function Navbar() {
       </div>
       <div className={`border-b border-[#E2E2E2] transition-all duration-300 ${solid ? 'bg-[#FFFFFF]/95 backdrop-blur-xl' : 'bg-[#FFFFFF]/80 backdrop-blur-md'}`}>
         <div className="wrap flex h-16 items-center justify-between gap-6">
-          <Link to="/" onClick={() => setOpen(false)} aria-label="MSP home" className="font-display text-xl font-semibold tracking-[0.2em] text-[#000000]">MSP</Link>
+          <Link to="/" onClick={() => setOpen(false)} aria-label="MSP home" className="flex shrink-0 items-center">
+            <img src={logoEnglish} alt="Modern Specialties for Projects" className="h-9 w-auto object-contain md:h-10" />
+          </Link>
           <nav className="hidden gap-6 text-[13px] lg:flex">
             {c.nav.map(([l, to]) => (
               <NavLink

@@ -3,6 +3,7 @@ import { FileText, Linkedin, MessageCircle } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { LangToggle } from './Navbar'
 import { BrokenCircleDivider, LabelBar, SectionLabel } from './BrandMotifs'
+import fullLogoLight from '../assets/msp-full-logo-light.png'
 
 const Col = ({ t, items }) => (
   <div>
@@ -54,8 +55,12 @@ export default function Footer() {
       <div className="wrap py-14">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_2.7fr]">
           <div>
-            <div className="font-display text-xl font-semibold tracking-[0.2em] text-[#FFFFFF]">MSP</div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#BDBDBD]">
+            <img
+              src={fullLogoLight}
+              alt="Modern Specialties for Projects (MSP)"
+              className="h-auto w-44 object-contain sm:w-48"
+            />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#BDBDBD]">
               {t('footerAbout')}
             </p>
             <div className="mt-5 flex items-center gap-3">
