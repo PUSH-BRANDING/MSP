@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://faisal-aits.github.io/MSP",
+  "homepage": "https://push-branding.github.io/MSP",
   "scripts": {
     "dev": "vite",
     "build": "node scripts/generate-og-image.cjs && node scripts/generate-sitemap.js && vite build && node scripts/post-build.js",
