@@ -22,10 +22,12 @@ if (fs.existsSync(htmlPath)) {
   fs.writeFileSync(htmlPath, html)
 }
 
-// Ensure 404.html exists in dist for GitHub Pages SPA routing
+// Keep 404.html SPA redirect for GitHub Pages, remove it on Cloudflare Pages so CF serves index.html cleanly
 const pub404 = path.join(root, 'public', '404.html')
 const dist404 = path.join(dist, '404.html')
-if (fs.existsSync(pub404) && !fs.existsSync(dist404)) {
+if (process.env.CF_PAGES) {
+  if (fs.existsSync(dist404)) fs.unlinkSync(dist404)
+} else if (fs.existsSync(pub404) && !fs.existsSync(dist404)) {
   fs.copyFileSync(pub404, dist404)
 } else if (!fs.existsSync(dist404) && fs.existsSync(htmlPath)) {
   fs.copyFileSync(htmlPath, dist404)
