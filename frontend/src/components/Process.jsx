@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
-import { LabelBar } from './BrandMotifs'
 
 export default function Process({ steps, title }) {
   const { c, t } = useLanguage()
@@ -10,7 +9,6 @@ export default function Process({ steps, title }) {
   return (
     <section className="relative z-10 border-y border-[#E2E2E2] bg-[#F2F2F2] py-20">
       <div className="wrap">
-        <LabelBar className="mb-3" />
         <h2 className="max-w-2xl text-3xl font-light text-[#000000] md:text-5xl">{displayTitle}</h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-5">
           {displaySteps.map(([stepTitle, d], i) => (

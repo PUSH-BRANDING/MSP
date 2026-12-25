@@ -1,7 +1,6 @@
 import { MessageSquare } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
-import { BrokenCircle, LabelBar } from './BrandMotifs'
 
 export default function Philosophy() {
   const { c, t } = useLanguage()
@@ -10,7 +9,6 @@ export default function Philosophy() {
     <section className="relative z-10 bg-[#FFFFFF] py-20 md:py-28">
       <div className="wrap grid gap-12 md:grid-cols-2">
         <div>
-          <LabelBar className="mb-3" />
           <h2 className="text-4xl font-light text-[#000000] md:text-5xl">{t('philosophyTitle')}</h2>
           <p className="mt-5 max-w-md text-[#555555]">{t('philosophySub')}</p>
           <Link to="/contact" className="btn btn-dark mt-8">
@@ -20,9 +18,8 @@ export default function Philosophy() {
         </div>
         <ul className="grid gap-6 sm:grid-cols-2">
           {c.why.map(w => (
-            <li key={w} className="flex gap-3 text-sm leading-relaxed text-[#555555]">
-              <BrokenCircle size={18} className="mt-0.5" />
-              <span>{w}</span>
+            <li key={w} className="border-t border-[#E2E2E2] pt-4 text-sm leading-relaxed text-[#555555]">
+              {w}
             </li>
           ))}
         </ul>

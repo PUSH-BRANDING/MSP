@@ -17,7 +17,6 @@ function Card({ p }) {
           {p.label}
         </motion.div>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#000000]/90 via-[#000000]/45 to-transparent p-6 text-[#FFFFFF] md:p-10">
-          <span className="mb-2 block h-[2px] w-7 bg-[#C9A464]" aria-hidden="true" />
           <p className="text-xs font-semibold uppercase tracking-wider text-[#C9A464]">{p.sector}</p>
           <h3 className="mt-1 text-3xl font-light text-[#FFFFFF] md:text-5xl">{p.name}</h3>
           <p className="mt-1 text-sm text-[#BDBDBD]">{p.meta}</p>

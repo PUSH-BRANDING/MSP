@@ -2,12 +2,11 @@ import { Link } from 'react-router-dom'
 import { FileText, Linkedin, MessageCircle } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { LangToggle } from './Navbar'
-import { BrokenCircleDivider, LabelBar, SectionLabel } from './BrandMotifs'
+import { SectionLabel } from './BrandMotifs'
 import fullLogoLight from '../assets/msp-full-logo-light.png'
 
 const Col = ({ t, items }) => (
   <div>
-    <LabelBar dark className="mb-2.5" />
     <h4 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#C9A464]">{t}</h4>
     <ul className="space-y-2.5 text-sm text-[#BDBDBD]">
       {items.map(([l, to]) => (
@@ -75,7 +74,6 @@ export default function Footer() {
             <Col t={t('colServices')} items={serviceItems} />
             <Col t={t('colCompany')} items={companyItems} />
             <div>
-              <LabelBar dark className="mb-2.5" />
               <h4 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#C9A464]">{t('colContact')}</h4>
               <ul className="space-y-2.5 text-sm text-[#BDBDBD]">
                 <li dir="ltr" className={isAr ? 'text-right' : ''}>{c.contact.phone}</li>
@@ -86,7 +84,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <BrokenCircleDivider dark className="mt-10" />
+        <div className="mt-10 border-t border-white/15" />
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {c.offices.map(([city, addr]) => (
             <div key={city}>

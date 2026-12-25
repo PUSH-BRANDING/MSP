@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Building2, Home, Hotel, Landmark, LayoutGrid, MessageSquare } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHead } from './_parts'
-import { LabelBar } from '../components/BrandMotifs'
 import { useLanguage } from '../context/LanguageContext'
 
 const filters = [
@@ -41,7 +40,6 @@ export default function Ideas() {
               {t('featuredPhotoPh')}
             </div>
             <div className="bg-[#FFFFFF] p-8">
-              <LabelBar className="mb-2.5" />
               <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7A3F]">{t('featuredBadge')}</p>
               <h2 className="mt-2 text-3xl font-light text-[#000000]">{t('featuredName')}</h2>
               <p className="mt-3 text-sm text-[#555555]">{t('featuredDesc')}</p>
@@ -82,7 +80,6 @@ export default function Ideas() {
       </section>
       <section className="border-t border-[#E2E2E2] bg-[#F2F2F2] py-14">
         <div className="wrap">
-          <LabelBar className="mb-3" />
           <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-[#9A7A3F]">{t('clientsServedTitle')}</h2>
           <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
             {Array.from({ length: 6 }, (_, i) => (

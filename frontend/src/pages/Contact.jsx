@@ -1,7 +1,6 @@
 import { MessageCircle } from 'lucide-react'
 import { PageHead } from './_parts'
 import ContactForm from '../components/Contact'
-import { LabelBar } from '../components/BrandMotifs'
 import { useLanguage } from '../context/LanguageContext'
 
 export default function Contact() {
@@ -24,31 +23,25 @@ export default function Contact() {
       <section className="bg-[#FFFFFF] py-16">
         <div className="wrap grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
           <ContactForm />
-          <div className="space-y-4">
-            <div className="border border-[#E2E2E2] border-t-2 border-t-[#9A7A3F] bg-[#F2F2F2] p-6">
-              <h2 className="mb-4 text-lg font-semibold text-[#000000]">{t('talkToTeam')}</h2>
-              {contactDetails.map(([k, v, isDirLtr]) => (
-                <div key={k} className="mb-3">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#9A7A3F]">{k}</div>
-                  <div className="font-display font-semibold text-[#000000]" dir={isDirLtr ? 'ltr' : undefined}>
-                    {v}
-                  </div>
+          <div className="border border-[#E2E2E2] border-t-2 border-t-[#9A7A3F] bg-[#F2F2F2] p-6">
+            <h2 className="mb-4 text-lg font-semibold text-[#000000]">{t('talkToTeam')}</h2>
+            {contactDetails.map(([k, v, isDirLtr]) => (
+              <div key={k} className="mb-3">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#9A7A3F]">{k}</div>
+                <div className="font-display font-semibold text-[#000000]" dir={isDirLtr ? 'ltr' : undefined}>
+                  {v}
                 </div>
-              ))}
-              <a href={c.contact.wa} className="btn btn-dark mt-2 w-full">
-                <MessageCircle size={16} />
-                {t('btnChatWa')}
-              </a>
-            </div>
-            <div className="ph h-56 whitespace-pre-line">
-              {t('mapPlaceholder')}
-            </div>
+              </div>
+            ))}
+            <a href={c.contact.wa} className="btn btn-dark mt-2 w-full">
+              <MessageCircle size={16} />
+              {t('btnChatWa')}
+            </a>
           </div>
         </div>
       </section>
       <section className="border-t border-[#E2E2E2] bg-[#F2F2F2] py-14">
         <div className="wrap">
-          <LabelBar className="mb-3" />
           <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-[#9A7A3F]">{t('ourOffices')}</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {c.offices.map(([city, addr]) => (

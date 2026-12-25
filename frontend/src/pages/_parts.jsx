@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
-import { BrokenCircleDivider, LabelBar } from '../components/BrandMotifs'
 import { breadcrumb } from '../utils/seoSchemas'
 import { useLanguage } from '../context/LanguageContext'
 
@@ -14,7 +13,6 @@ export const PageHead = ({ crumb, path, title, intro, seoDesc }) => {
       <SEO title={crumb} path={path} description={seoDesc || intro} schema={[breadcrumb([[homeLabel, '/'], [crumb, path]])]} />
       <section className="border-b border-[#E2E2E2] bg-[#F2F2F2] pb-14 pt-36 md:pt-48">
         <div className="wrap">
-          <LabelBar className="mb-3" />
           <p className="mb-3 text-xs font-semibold text-[#555555]">
             <Link className="text-[#9A7A3F] underline underline-offset-4" to="/">{homeLabel}</Link> / {crumb}
           </p>
@@ -22,7 +20,6 @@ export const PageHead = ({ crumb, path, title, intro, seoDesc }) => {
             {title}
           </motion.h1>
           <p className="mt-5 max-w-xl text-[#555555]">{intro}</p>
-          <BrokenCircleDivider className="mt-8" />
         </div>
       </section>
     </>

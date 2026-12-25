@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
-import { BrokenCircle, LabelBar } from './BrandMotifs'
 
 export default function Sectors() {
   const [a, setA] = useState(0)
@@ -14,7 +13,6 @@ export default function Sectors() {
     <section className="relative z-10 border-y border-[#E2E2E2] bg-[#F2F2F2] py-20 text-[#555555] md:py-28">
       <div className="wrap grid gap-10 md:grid-cols-[1fr_1fr]">
         <div>
-          <LabelBar className="mb-3" />
           <h2 className="mb-8 text-4xl font-light text-[#000000] md:text-5xl">{t('homeSectorsTitle')}</h2>
           <ul>
             {c.sectors.map(([heading, desc], i) => (
@@ -25,10 +23,7 @@ export default function Sectors() {
                 tabIndex={0}
                 className={`cursor-pointer border-t py-5 transition-all ${i === activeIndex ? 'border-[#9A7A3F] opacity-100' : 'border-[#E2E2E2] opacity-60 hover:opacity-90'}`}
               >
-                <div className="flex items-center gap-3">
-                  {i === activeIndex && <BrokenCircle size={20} />}
-                  <h3 className={`text-2xl font-light md:text-3xl ${i === activeIndex ? 'text-[#9A7A3F]' : 'text-[#000000]'}`}>{heading}</h3>
-                </div>
+                <h3 className={`text-2xl font-light md:text-3xl ${i === activeIndex ? 'text-[#9A7A3F]' : 'text-[#000000]'}`}>{heading}</h3>
                 <p className="mt-1 text-sm text-[#555555]">{desc}</p>
               </li>
             ))}

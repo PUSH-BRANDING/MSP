@@ -82,12 +82,6 @@ export default function Preloader({ onDone }) {
                   alt="Modern Specialties for Projects (MSP)"
                   className="h-auto w-64 object-contain sm:w-72 md:w-80"
                 />
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.7, delay: 0.25, ease: REVEAL_EASE }}
-                  className="mx-auto mt-6 h-[2px] w-16 origin-center bg-[#C9A464]"
-                />
               </motion.div>
             )}
           </AnimatePresence>
