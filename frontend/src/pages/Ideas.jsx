@@ -3,6 +3,29 @@ import { Building2, Home, Hotel, Landmark, LayoutGrid, MessageSquare } from 'luc
 import { Link } from 'react-router-dom'
 import { PageHead } from './_parts'
 import { useLanguage } from '../context/LanguageContext'
+import intercontinentalLogo from '../assets/client logo/01-intercontinental.png'
+import alulaLogo from '../assets/client logo/02-royal-commission-for-alula.png'
+import redSeaLogo from '../assets/client logo/03-red-sea-global.png'
+import kaecLogo from '../assets/client logo/04-kaec.png'
+import qiddiyaLogo from '../assets/client logo/05-qiddiya-city.png'
+import cultureLogo from '../assets/client logo/06-ministry-of-culture.png'
+import diriyahLogo from '../assets/client logo/07-diriyah-company.png'
+import ksuLogo from '../assets/client logo/08-king-saud-university.png'
+import jllLogo from '../assets/client logo/09-jll.png'
+import riyadhMetroLogo from '../assets/client logo/10-riyadh-metro.png'
+
+const CLIENT_LOGOS = [
+  { name: 'InterContinental', src: intercontinentalLogo },
+  { name: 'Royal Commission for AlUla', src: alulaLogo },
+  { name: 'Red Sea Global', src: redSeaLogo },
+  { name: 'KAEC', src: kaecLogo },
+  { name: 'Qiddiya City', src: qiddiyaLogo },
+  { name: 'Ministry of Culture', src: cultureLogo },
+  { name: 'Diriyah Company', src: diriyahLogo },
+  { name: 'King Saud University', src: ksuLogo },
+  { name: 'JLL', src: jllLogo },
+  { name: 'Riyadh Metro', src: riyadhMetroLogo },
+]
 
 const filters = [
   ['filterAll', LayoutGrid],
@@ -81,9 +104,16 @@ export default function Ideas() {
       <section className="border-t border-[#E2E2E2] bg-[#F2F2F2] py-14">
         <div className="wrap">
           <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-[#9A7A3F]">{t('clientsServedTitle')}</h2>
-          <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
-            {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="flex h-16 items-center justify-center border border-[#E2E2E2] bg-[#FFFFFF] p-4 text-center text-xs font-semibold text-[#555555]">{t('clientLogoPh')}</div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+            {CLIENT_LOGOS.map((client) => (
+              <div key={client.name} className="flex h-24 items-center justify-center border border-[#E2E2E2] bg-[#FFFFFF] p-4">
+                <img
+                  src={client.src}
+                  alt={client.name}
+                  loading="lazy"
+                  className="max-h-14 w-auto max-w-[88%] object-contain"
+                />
+              </div>
             ))}
           </div>
           <div className="mt-10 flex items-center justify-between border-t border-[#E2E2E2] pt-8">

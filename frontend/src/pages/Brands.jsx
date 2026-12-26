@@ -2,21 +2,20 @@ import { ExternalLink, FileText } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHead } from './_parts'
 import { useLanguage } from '../context/LanguageContext'
-import mspLogo from '../assets/msp-logo-english-nav.png'
 
 const logoFiles = import.meta.glob('../assets/brandlogos/*', { eager: true, import: 'default' })
 const getLogo = (filename) => (filename ? logoFiles[`../assets/brandlogos/${filename}`] : null)
 
 const BRANDS = [
-  { name: 'Platek', url: 'https://www.platek.eu', logo: getLogo('platek.png') },
-  { name: 'Cariboni', url: 'https://caribonigroup.com', logo: null },
+  { name: 'Platek', url: 'https://www.platek.eu', logo: getLogo('platek.svg') },
+  { name: 'Cariboni', url: 'https://caribonigroup.com', logo: getLogo('cariboni.png') },
   { name: 'Unonovosette', url: 'https://www.unonovesette.com', logo: getLogo('unonovesette.png') },
   { name: 'Flexa', url: 'https://www.flexalighting.com', logo: getLogo('flexa.svg') },
   { name: 'LND Landa', url: 'https://www.landa.it', logo: getLogo('lnd-landa.png') },
   { name: 'Lumen Pulse', url: 'https://www.lumenpulse.com', logo: getLogo('lumen-pulse.svg') },
   { name: 'Delta Lighting', url: 'https://www.deltalight.com', logo: getLogo('delta-lighting.svg') },
   { name: 'Prolicht', url: 'https://www.prolicht.at', logo: getLogo('prolicht.svg') },
-  { name: 'Intra Lighting', url: 'https://www.intra-lighting.com', logo: null },
+  { name: 'Intra Lighting', url: 'https://www.intra-lighting.com', logo: getLogo('intra-lighting.png') },
   { name: 'Idealux', url: 'https://www.ideal-lux.com', logo: getLogo('idealux.svg') },
   { name: 'Lucio', url: 'https://www.lucio-international.com', logo: getLogo('lucio.png') },
   { name: 'Oriluce', url: 'https://www.oriluce.com/', logo: getLogo('oriluce.png') },
@@ -32,13 +31,12 @@ const BRANDS = [
   { name: 'Orient House UAE', url: 'https://www.gulfleads.ae/company/orient-house-26b262', logo: null },
   { name: 'LEDVANCE', url: 'https://www.ledvance.com', logo: getLogo('ledvance.svg') },
   { name: 'OSRAM', url: 'https://www.osram.com', logo: getLogo('osram.png') },
-  { name: 'KGP Electronics', url: 'https://www.kgp-electronics.de', logo: null },
+  { name: 'KGP Electronics', url: 'https://www.kgp-electronics.de', logo: getLogo('kgp-electronics.png') },
   { name: 'Vossloh-Schwabe', url: 'https://www.vossloh-schwabe.com', logo: getLogo('vossloh-schwabe.svg') },
   { name: 'Mean Well', url: 'https://www.meanwell.com', logo: getLogo('mean-well.png') },
   { name: 'MK', url: 'https://www.mkelectric.com', logo: getLogo('mk.jpg') },
   { name: 'Legrand', url: 'https://www.legrand.com', logo: getLogo('legrand.png') },
   { name: 'Technoware', url: 'https://www.teknoware.com', logo: getLogo('technoware.svg') },
-  { name: 'MSP Lighting', url: null, logo: mspLogo },
   { name: 'VMAR', url: null, logo: null },
   { name: 'TM Technology', url: null, logo: null },
 ]
