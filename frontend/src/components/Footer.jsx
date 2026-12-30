@@ -89,7 +89,7 @@ export default function Footer() {
           {c.offices.map(([city, addr]) => (
             <div key={city}>
               <div className="font-display font-semibold text-[#FFFFFF]">{city}</div>
-              <div className="mt-1 text-sm text-[#BDBDBD]">{addr}</div>
+              {addr && <div className="mt-1 text-sm text-[#BDBDBD]">{addr}</div>}
             </div>
           ))}
         </div>

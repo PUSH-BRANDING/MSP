@@ -1,5 +1,5 @@
 import { MessageCircle } from 'lucide-react'
-import { PageHead } from './_parts'
+import { CityCards, PageHead } from './_parts'
 import ContactForm from '../components/Contact'
 import { useLanguage } from '../context/LanguageContext'
 
@@ -43,15 +43,7 @@ export default function Contact() {
       <section className="border-t border-[#E2E2E2] bg-[#F2F2F2] py-14">
         <div className="wrap">
           <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-[#9A7A3F]">{t('ourOffices')}</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {c.offices.map(([city, addr]) => (
-              <div key={city} className="border border-[#E2E2E2] bg-[#FFFFFF] p-5">
-                <h3 className="text-lg font-semibold text-[#000000]">{city}</h3>
-                <p className="text-sm text-[#555555]">{addr}</p>
-                <p className="mt-2 text-xs text-[#555555]">{t('mapLinkToConfirm')}</p>
-              </div>
-            ))}
-          </div>
+          <CityCards offices={c.offices} />
         </div>
       </section>
     </>

@@ -9,7 +9,7 @@ function Card({ p }) {
 
   return (
     <article ref={ref} className="mb-4 md:mb-10">
-      <div className="relative h-[80vh] overflow-hidden rounded-2xl border border-[#E2E2E2] bg-[#000000] md:h-[100dvh]">
+      <div className="relative h-[80vh] overflow-hidden rounded-2xl border border-white/15 bg-[#000000] md:h-[100dvh]">
         <motion.div
           style={{ y }}
           className="absolute inset-x-0 -top-[15%] flex h-[130%] transform-gpu items-center justify-center bg-gradient-to-b from-[#1a1a1a] to-[#000000] text-xs font-semibold text-[#BDBDBD] will-change-transform"

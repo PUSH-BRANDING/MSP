@@ -104,17 +104,27 @@ export default function Ideas() {
       <section className="border-t border-[#E2E2E2] bg-[#F2F2F2] py-14">
         <div className="wrap">
           <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-[#9A7A3F]">{t('clientsServedTitle')}</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-            {CLIENT_LOGOS.map((client) => (
-              <div key={client.name} className="flex h-24 items-center justify-center border border-[#E2E2E2] bg-[#FFFFFF] p-4">
-                <img
-                  src={client.src}
-                  alt={client.name}
-                  loading="lazy"
-                  className="max-h-14 w-auto max-w-[88%] object-contain"
-                />
-              </div>
-            ))}
+          <div dir="ltr" className="client-marquee relative overflow-hidden">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#F2F2F2] to-transparent" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#F2F2F2] to-transparent" />
+            <div className="client-marquee-track">
+              {[0, 1].map((dup) => (
+                <div key={dup} aria-hidden={dup === 1 || undefined} className="flex shrink-0 items-center gap-4 pr-4">
+                  {CLIENT_LOGOS.map((client) => (
+                    <div
+                      key={`${dup}-${client.name}`}
+                      className="flex h-24 w-48 shrink-0 items-center justify-center border border-[#E2E2E2] bg-[#FFFFFF] px-6 py-4 md:w-52"
+                    >
+                      <img
+                        src={client.src}
+                        alt={dup === 0 ? client.name : ''}
+                        className="max-h-14 w-auto max-w-full object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
           <div className="mt-10 flex items-center justify-between border-t border-[#E2E2E2] pt-8">
             <h2 className="text-2xl font-light text-[#000000]">{t('haveProjectTitle')}</h2>

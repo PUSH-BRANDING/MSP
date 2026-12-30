@@ -105,10 +105,7 @@ export default function Brands() {
       />
       <section className="bg-[#FFFFFF] py-16">
         <div className="wrap">
-          <div className="flex items-center justify-end border-b border-[#E2E2E2] pb-4">
-            <span className="text-sm font-semibold text-[#555555]">{t('brandsCount')}</span>
-          </div>
-          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {BRANDS.map((brand) => (
               <BrandCard key={brand.name} brand={brand} />
             ))}

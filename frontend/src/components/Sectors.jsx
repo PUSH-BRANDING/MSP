@@ -1,6 +1,22 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
+import hospitalityImg from '../assets/project-sector/hospitality.jpg'
+import luxuryResidentialImg from '../assets/project-sector/Luxury Residential.jpg'
+import commercialImg from '../assets/project-sector/commercial offices.png'
+import gigaImg from '../assets/project-sector/Giga 2.jpg'
+
+const SECTOR_IMAGES = {
+  Hospitality: hospitalityImg,
+  الضيافة: hospitalityImg,
+  'Luxury Residential': luxuryResidentialImg,
+  'السكني الفاخر': luxuryResidentialImg,
+  Commercial: commercialImg,
+  التجاري: commercialImg,
+  'Giga-Projects': gigaImg,
+  'المشاريع الكبرى': gigaImg,
+}
+const SECTOR_IMAGE_LIST = [hospitalityImg, luxuryResidentialImg, commercialImg, gigaImg]
 
 export default function Sectors() {
   const [a, setA] = useState(0)
@@ -8,6 +24,7 @@ export default function Sectors() {
 
   const activeIndex = a < c.sectors.length ? a : 0
   const activeSector = c.sectors[activeIndex] || c.sectors[0]
+  const activeImg = (activeSector && SECTOR_IMAGES[activeSector[0]]) || SECTOR_IMAGE_LIST[activeIndex]
 
   return (
     <section className="relative z-10 border-y border-[#E2E2E2] bg-[#F2F2F2] py-20 text-[#555555] md:py-28">
@@ -35,9 +52,13 @@ export default function Sectors() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="flex aspect-[4/3] items-center justify-center self-start border border-[#E2E2E2] bg-[#FFFFFF] p-4 text-center text-xs font-semibold text-[#555555]"
+            className="aspect-[4/3] self-center overflow-hidden border border-[#E2E2E2] bg-[#FFFFFF]"
           >
-            {t('sectorImage')} {activeSector ? activeSector[0] : ''}
+            <img
+              src={activeImg}
+              alt={activeSector ? activeSector[0] : ''}
+              className="h-full w-full object-cover"
+            />
           </motion.div>
         </AnimatePresence>
       </div>

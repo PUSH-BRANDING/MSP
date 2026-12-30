@@ -3,6 +3,19 @@ import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
 import { breadcrumb } from '../utils/seoSchemas'
 import { useLanguage } from '../context/LanguageContext'
+import riyadhImg from '../assets/City-Image/m1.png'
+import jeddahImg from '../assets/City-Image/city-jeddah-BN8JJjzK.jpg'
+import dammamImg from '../assets/City-Image/Dammam Corniche at Golden Hour.png'
+
+const CITY_IMAGES = {
+  Riyadh: riyadhImg,
+  الرياض: riyadhImg,
+  Jeddah: jeddahImg,
+  جدة: jeddahImg,
+  Dammam: dammamImg,
+  الدمام: dammamImg,
+}
+const CITY_IMAGE_LIST = [riyadhImg, jeddahImg, dammamImg]
 
 export const PageHead = ({ crumb, path, title, intro, seoDesc }) => {
   const { t } = useLanguage()
@@ -32,6 +45,27 @@ export const Tags = ({ items }) => (
       <span key={tag} className="border border-[#E2E2E2] bg-[#F2F2F2] px-2.5 py-1 text-xs font-semibold text-[#555555]">
         {tag}
       </span>
+    ))}
+  </div>
+)
+
+export const CityCards = ({ offices }) => (
+  <div className="grid gap-6 md:grid-cols-3">
+    {offices.map(([city, addr], i) => (
+      <div key={city} className="group overflow-hidden border border-[#E2E2E2] bg-[#FFFFFF]">
+        <div className="h-64 overflow-hidden bg-[#F2F2F2] sm:h-72">
+          <img
+            src={CITY_IMAGES[city] || CITY_IMAGE_LIST[i]}
+            alt={city}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div className="p-6">
+          <h3 className="text-xl font-semibold text-[#000000]">{city}</h3>
+          {addr && <p className="mt-1 text-sm text-[#555555]">{addr}</p>}
+        </div>
+      </div>
     ))}
   </div>
 )

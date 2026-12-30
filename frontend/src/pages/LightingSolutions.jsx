@@ -1,6 +1,8 @@
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { Award, FileText, MessageSquare } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { PageHead, Tags } from './_parts'
+import { PageHead } from './_parts'
 import { useLanguage } from '../context/LanguageContext'
 import architecturalImg from '../assets/lighting-solutions-image/!- Architecture lighting.png'
 import decorativeImg from '../assets/lighting-solutions-image/2- decorative lights.png'
@@ -29,6 +31,43 @@ const SOLUTION_IMAGE_LIST = [
   controlsImg,
 ]
 
+function SolutionCard({ title, desc, imgSrc, index, quoteLabel }) {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%'])
+
+  return (
+    <article ref={ref} className="mb-6 last:mb-0 md:mb-10">
+      <div className="relative flex min-h-[75vh] flex-col justify-end overflow-hidden rounded-2xl border border-[#E2E2E2] bg-[#000000] md:min-h-[92dvh]">
+        <motion.div
+          style={{ y }}
+          className="absolute inset-x-0 -top-[15%] h-[130%] transform-gpu will-change-transform"
+        >
+          <img
+            src={imgSrc}
+            alt={title}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            className="h-full w-full object-cover"
+          />
+        </motion.div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-black/30"
+        />
+        <div className="relative z-10 p-6 text-white md:p-12">
+          <span className="text-xs font-semibold tracking-wider text-[#E2C285]">{String(index + 1).padStart(2, '0')}</span>
+          <h2 className="mt-2 text-3xl font-normal text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] md:text-5xl">{title}</h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)] md:text-base">{desc}</p>
+          <Link to="/contact" className="btn btn-line-white mt-6">
+            <FileText size={16} />
+            {quoteLabel}
+          </Link>
+        </div>
+      </div>
+    </article>
+  )
+}
+
 export default function LightingSolutions() {
   const { c, t } = useLanguage()
 
@@ -40,37 +79,21 @@ export default function LightingSolutions() {
         title={t('solutionsTitle')}
         intro={t('solutionsIntro')}
       />
-      {c.solutions.map(([title, desc, tags], i) => {
-        const imgSrc = SOLUTION_IMAGES[title] || SOLUTION_IMAGE_LIST[i]
-        return (
-          <section key={title} className={`border-b border-[#E2E2E2] py-16 ${i % 2 ? 'bg-[#F2F2F2]' : 'bg-[#FFFFFF]'}`}>
-            <div className={`wrap grid items-center gap-10 md:grid-cols-2 ${i % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
-              <div className="aspect-[4/3] overflow-hidden border border-[#E2E2E2] bg-[#F2F2F2]">
-                <img
-                  src={imgSrc}
-                  alt={title}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div>
-                <span className="text-xs font-semibold text-[#9A7A3F]">{String(i + 1).padStart(2, '0')}</span>
-                <h2 className="mt-2 text-3xl font-light text-[#000000] md:text-4xl">{title}</h2>
-                <p className="mt-3 text-[#555555]">{desc}</p>
-                <h3 className="mt-5 text-sm font-semibold text-[#000000]">
-                  {i === 3 ? t('lblApplications') : t('lblTypicalProducts')}
-                </h3>
-                <Tags items={tags} />
-                <Link to="/contact" className="btn btn-line mt-6">
-                  <FileText size={16} />
-                  {t('requestQuote')}
-                </Link>
-              </div>
-            </div>
-          </section>
-        )
-      })}
-      <section className="bg-[#FFFFFF] py-14">
+      <section className="bg-[#FFFFFF] py-12 md:py-16">
+        <div className="wrap">
+          {c.solutions.map(([title, desc], i) => (
+            <SolutionCard
+              key={title}
+              title={title}
+              desc={desc}
+              imgSrc={SOLUTION_IMAGES[title] || SOLUTION_IMAGE_LIST[i]}
+              index={i}
+              quoteLabel={t('requestQuote')}
+            />
+          ))}
+        </div>
+      </section>
+      <section className="border-t border-[#E2E2E2] bg-[#F2F2F2] py-14">
         <div className="wrap flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
             <h2 className="text-3xl font-light text-[#000000]">{t('solutionsSourcingTitle')}</h2>

@@ -16,9 +16,9 @@ export const contentEn = {
     cities: 'Riyadh · Jeddah · Dammam'
   },
   offices: [
-    ['Riyadh', '[Office address, Riyadh]'],
-    ['Jeddah', '[Office address, Jeddah]'],
-    ['Dammam', '[Office address, Dammam]']
+    ['Riyadh', ''],
+    ['Jeddah', ''],
+    ['Dammam', '']
   ],
   services: [
     ['Architectural Lighting', 'Professional lighting for indoor and outdoor architectural applications.', '/lighting-solutions'],
@@ -66,9 +66,9 @@ export const contentEn = {
     ['Lighting Design & Consultation', 'Lighting concepts, product selection and technical design assistance for consultants, designers and developers.', ['Concept support', 'Product selection', 'Design assistance']],
     ['Technical Support', 'The documentation projects need for approval and execution.', ['Shop drawings', 'Lighting calculations & lux reports', 'Technical submittals & specifications']],
     ['Lighting Supply', 'Sourcing and supplying international lighting brands, with delivery planned around the project schedule.', ['European & alternative options', 'Commercial proposals', 'Delivery coordination']],
-    ['Lighting Installation', 'Professional installation of lighting fixtures and associated infrastructure within the agreed project scope.', ['Fixture installation', 'Associated infrastructure', '[Testing & commissioning: confirm]']],
+    ['Lighting Installation', 'Professional installation of lighting fixtures and associated infrastructure within the agreed project scope.', ['Fixture installation', 'Associated infrastructure', 'Testing & handover']],
     ['Project Coordination', 'Dedicated commercial and technical follow-up throughout the project lifecycle.', ['Single point of contact', 'Supplier management', 'Schedule tracking']],
-    ['OS&E and FF&E', 'Selected operating supplies, furniture, fixtures and equipment for hospitality and development projects.', ['Hospitality projects', 'Development projects', '[Categories to confirm]']]
+    ['OS&E and FF&E', 'Selected operating supplies, furniture, fixtures and equipment for hospitality and development projects.', ['Hospitality projects', 'Development projects', 'Residential & branded residences']]
   ],
   enquiryProcess: [
     ['Enquiry & brief', 'Drawings, design intent, budget and programme.'],
@@ -105,9 +105,9 @@ export const contentAr = {
     cities: 'الرياض · جدة · الدمام'
   },
   offices: [
-    ['الرياض', '[عنوان المكتب، الرياض]'],
-    ['جدة', '[عنوان المكتب، جدة]'],
-    ['الدمام', '[عنوان المكتب، الدمام]']
+    ['الرياض', ''],
+    ['جدة', ''],
+    ['الدمام', '']
   ],
   services: [
     ['الإضاءة المعمارية', 'حلول إضاءة احترافية للتطبيقات المعمارية الداخلية والخارجية.', '/lighting-solutions'],
@@ -152,12 +152,12 @@ export const contentAr = {
     ['أنظمة التحكم بالإضاءة', 'حلول متكاملة للتحكم في الإضاءة وبرمجة المشاهد والتعتيم وإدارة استهلاك الطاقة.', ['التعتيم (Dimming)', 'التحكم بالمشاهد (Scene control)', 'تنسيق الدمج والتكامل (Integration)', '[تأكيد البروتوكولات]']]
   ],
   serviceDetail: [
-    ['تصميم واستشارات الإضاءة', 'تطوير مفاهيم الإضاءة، واختيار المنتجات المثالية، وتقديم الدعم الفني للاستشاريين والمصممين والمطورين.', ['دعم المفاهيم التصميمية', 'اختيار وتنسيق المنتجات', 'مساعدة فنية في التصميم']],
-    ['الدعم الفني', 'التوثيق الهندسي والفني المتكامل الذي تحتاجه المشاريع للاعتماد والتنفيذ السلس.', ['المخططات التنفيذية (Shop drawings)', 'حسابات الإضاءة وتقارير اللوكس', 'الاعتمادات الفنية والمواصفات']],
-    ['توريد الإضاءة', 'توفير وتوريد أحدث العلامات التجارية العالمية، مع جدول تسليم دقيق يواكب وتيرة المشروع.', ['خيارات أوروبية وبدائل معتمدة', 'عروض أسعار تجارية متكاملة', 'تنسيق الشحن واللوجستيات']],
-    ['تركيب الإضاءة', 'تركيب احترافي متقن لوحدات الإنارة والبنية التحتية المصاحبة ضمن نطاق العمل المتفق عليه.', ['تركيب وحدات الإنارة', 'البنية التحتية والمسارات', '[الاختبار والتشغيل التجريبي]']],
-    ['التنسيق وإدارة المشاريع', 'متابعة فنية وتجارية دقيقة ومخصصة طوال مراحل دورة حياة المشروع.', ['نقطة اتصال وتواصل موحدة', 'إدارة الموردين والتوريدات', 'متابعة وتحديث الجدول الزمني']],
-    ['التجهيزات والمفروشات (OS&E / FF&E)', 'توريد مختار لمستلزمات التشغيل والأثاث والتجهيزات لمشاريع الضيافة والمشاريع التطويرية الكبرى.', ['مشاريع الضيافة والفنادق', 'مشاريع التطوير العقاري', '[فئات يتم تأكيدها]']]
+    ['تصميم الإضاءة والاستشارات', 'مفاهيم الإضاءة واختيار المنتجات والمساعدة في التصميم الفني للاستشاريين والمصممين والمطوّرين.', ['دعم المفهوم التصميمي', 'اختيار المنتجات', 'المساعدة في التصميم']],
+    ['الدعم الفني', 'الوثائق التي تحتاجها المشاريع للاعتماد والتنفيذ.', ['الرسومات التنفيذية', 'الحسابات الضوئية وتقارير شدة الإضاءة', 'المستندات الفنية والمواصفات']],
+    ['توريد الإضاءة', 'توفير وتوريد علامات الإضاءة العالمية، مع جدولة التسليم وفق البرنامج الزمني للمشروع.', ['خيارات أوروبية وبديلة', 'العروض التجارية', 'تنسيق التسليم']],
+    ['تركيب الإضاءة', 'تركيب احترافي لتجهيزات الإضاءة والبنية التحتية المرتبطة بها ضمن نطاق المشروع المتفق عليه.', ['تركيب التجهيزات', 'البنية التحتية المرتبطة', 'الاختبار والتسليم']],
+    ['تنسيق المشاريع', 'متابعة تجارية وفنية مخصّصة طوال دورة حياة المشروع.', ['جهة تواصل واحدة', 'إدارة الموردين', 'متابعة الجدول الزمني']],
+    ['مستلزمات التشغيل والأثاث والتجهيزات (OS&E وFF&E)', 'مستلزمات تشغيل وأثاث وتجهيزات ومعدات مختارة لمشاريع الضيافة والتطوير.', ['مشاريع الضيافة', 'مشاريع التطوير', 'المشاريع السكنية والمساكن ذات العلامات التجارية']]
   ],
   enquiryProcess: [
     ['الطلب والموجز', 'دراسة المخططات، الرؤية التصميمية، الميزانية والجدول الزمني.'],

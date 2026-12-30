@@ -106,7 +106,23 @@ h3, h4 {
 }
 
 :focus-visible { outline: 2px solid var(--deep-glow); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@keyframes clientMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.client-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: clientMarquee 28s linear infinite;
+  will-change: transform;
+}
+.client-marquee:hover .client-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .client-marquee-track { animation: none !important; }
+}
 
 /* Arabic typography & RTL rules: Cairo Regular 400 (body) & SemiBold 600 (headings, buttons) */
 [dir="rtl"],
