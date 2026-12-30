@@ -11,9 +11,10 @@ const svg = (w, h, body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"
   await sharp(logo).png().toFile(path.join(pub, 'logo.png'))
   await sharp(logo).webp().toFile(path.join(src, 'logo.webp'))
   const markSvg = fs.readFileSync(path.join(src, 'MSP-Brandmark-black.svg'), 'utf8')
-  const faviconPaths = markSvg.match(/<path[\s\S]*?\/>/g).join('\n  ').replace(/class="cls-1"/g, 'fill="#FFFFFF"')
-  const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="126 49 127 127">\n  <rect x="126" y="49" width="127" height="127" rx="18" fill="#000000"/>\n  ${faviconPaths}\n</svg>\n`
+  const faviconPaths = markSvg.match(/<path[\s\S]*?\/>/g).join('\n  ').replace(/class="cls-1"/g, 'class="mark"')
+  const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="136 59 107 107">\n  <style>.mark{fill:#000000}@media(prefers-color-scheme:dark){.mark{fill:#FFFFFF}}</style>\n  ${faviconPaths}\n</svg>\n`
   fs.writeFileSync(path.join(pub, 'favicon.svg'), faviconSvg)
-  await sharp(Buffer.from(faviconSvg)).resize(256, 256).png().toFile(path.join(pub, 'favicon.png'))
+  const faviconPngSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="136 59 107 107">\n  ${faviconPaths.replace(/class="mark"/g, 'fill="#000000"')}\n</svg>\n`
+  await sharp(Buffer.from(faviconPngSvg)).resize(256, 256).png().toFile(path.join(pub, 'favicon.png'))
   console.log('OG image, logo and favicon generated')
 })()
