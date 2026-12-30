@@ -23,7 +23,7 @@ export default function SEO({ title, description = '', path = '/', schema = [] }
     const pageTitle = title ? `${title}${siteSuffix}` : defaultTitle
     const metaDesc = description || t('seoDefaultDesc')
 
-    document.title = pageTitle
+    document.title = '\u200B'
     meta('name', 'description', metaDesc)
     meta('property', 'og:title', pageTitle)
     meta('property', 'og:description', metaDesc)
